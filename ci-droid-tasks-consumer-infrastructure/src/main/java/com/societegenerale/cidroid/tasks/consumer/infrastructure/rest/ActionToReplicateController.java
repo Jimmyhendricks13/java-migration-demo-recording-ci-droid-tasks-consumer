@@ -1,6 +1,6 @@
 package com.societegenerale.cidroid.tasks.consumer.infrastructure.rest;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 
 import com.societegenerale.cidroid.api.ResourceToUpdate;
 import com.societegenerale.cidroid.tasks.consumer.services.ActionToPerformCommand;

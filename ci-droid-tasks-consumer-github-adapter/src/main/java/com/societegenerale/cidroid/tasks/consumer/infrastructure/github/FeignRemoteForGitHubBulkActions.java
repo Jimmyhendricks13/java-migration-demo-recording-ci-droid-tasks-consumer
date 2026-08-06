@@ -6,6 +6,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.config.GitHubConfig;
+import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.config.GitHubFeignConfig;
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.model.DirectCommit;
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.model.PullRequest;
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.model.PullRequestToCreate;
@@ -30,7 +31,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 @ConditionalOnProperty(prefix = "source-control", name = "type", havingValue = "GITHUB")
-@FeignClient(name = "github-forBulkActions", url = "${source-control.url}", decode404 = true, configuration = GitHubConfig.class)
+@FeignClient(name = "github-forBulkActions", url = "${source-control.url}", dismiss404 = true, configuration = GitHubFeignConfig.class)
 public interface FeignRemoteForGitHubBulkActions {
 
     @GetMapping(value = "/repos/{repoFullName}/pulls?state=open",

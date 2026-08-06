@@ -10,11 +10,6 @@
     <artifactId>ci-droid-tasks-consumer-bitbucket-adapter</artifactId>
     <description>ci-droid-tasks-consumer bitbucket adapter</description>
 
-    <properties>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
-    </properties>
-
     <dependencies>
         <dependency>
             <groupId>com.societegenerale.ci-droid.tasks-consumer</groupId>
@@ -28,7 +23,7 @@
 
         <dependency>
             <groupId>org.springdoc</groupId>
-            <artifactId>springdoc-openapi-ui</artifactId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
             <version>${springdoc.version}</version>
         </dependency>
 
@@ -39,7 +34,7 @@
 
         <dependency>
             <groupId>io.github.openfeign</groupId>
-            <artifactId>feign-httpclient</artifactId>
+            <artifactId>feign-hc5</artifactId>
         </dependency>
 
         <dependency>

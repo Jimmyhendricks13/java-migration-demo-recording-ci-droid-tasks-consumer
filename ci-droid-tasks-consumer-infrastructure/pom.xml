@@ -14,16 +14,6 @@
 
 <dependencies>
 
-        <!-- CVE-2022-22965, forcing Spring Cloud Function context jar  from 3.2.2 -> 3.2.3
-            we can remove this once a new version of spring-cloud-dependencies
-            doesn't bring Spring Cloud function 3.2.2 anymore
-                                                                      -->
-        <dependency>
-          <groupId>org.springframework.cloud</groupId>
-          <artifactId>spring-cloud-function-context</artifactId>
-          <version>3.2.3</version>
-        </dependency>
-
         <dependency>
             <groupId>com.societegenerale.ci-droid.tasks-consumer</groupId>
             <artifactId>ci-droid-tasks-consumer-services</artifactId>
@@ -32,7 +22,7 @@
 
         <dependency>
             <groupId>org.springdoc</groupId>
-            <artifactId>springdoc-openapi-ui</artifactId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
             <version>${springdoc.version}</version>
         </dependency>
 
