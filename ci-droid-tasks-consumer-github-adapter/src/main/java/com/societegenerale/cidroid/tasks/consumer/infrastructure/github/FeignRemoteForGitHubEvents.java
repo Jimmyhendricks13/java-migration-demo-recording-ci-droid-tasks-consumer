@@ -6,7 +6,7 @@ import java.util.Map;
 
 import javax.annotation.Nonnull;
 
-import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.config.GitHubConfig;
+import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.config.GitHubFeignConfig;
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.model.Comment;
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.model.PullRequest;
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.model.PullRequestComment;
@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @ConditionalOnProperty(prefix = "source-control", name = "type", havingValue = "GITHUB")
-@FeignClient(name = "github-forEvents", url = "${source-control.url}", decode404 = true, configuration = GitHubConfig.class)
+@FeignClient(name = "github-forEvents", url = "${source-control.url}", dismiss404 = true, configuration = GitHubFeignConfig.class)
 public interface FeignRemoteForGitHubEvents {
 
     Map<String, String> bodyToClosePR = Collections.singletonMap("state", "closed");

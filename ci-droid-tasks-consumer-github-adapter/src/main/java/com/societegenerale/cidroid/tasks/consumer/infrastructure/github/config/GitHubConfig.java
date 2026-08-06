@@ -5,17 +5,12 @@ import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.FeignRem
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.GitHubEventDeserializer;
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.RemoteForGitHubBulkActionsWrapper;
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.RemoteForGitHubEventsWrapper;
-import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.SourceControlApiAccessKeyInterceptor;
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.github.rest.GitHubSourceControlEventController;
 import com.societegenerale.cidroid.tasks.consumer.services.PullRequestEventService;
 import com.societegenerale.cidroid.tasks.consumer.services.PushEventService;
 import com.societegenerale.cidroid.tasks.consumer.services.SourceControlBulkActionsPerformer;
 import com.societegenerale.cidroid.tasks.consumer.services.SourceControlEventMapper;
 import com.societegenerale.cidroid.tasks.consumer.services.SourceControlEventsReactionPerformer;
-import feign.Client;
-import feign.Logger;
-import feign.RequestInterceptor;
-import feign.httpclient.ApacheHttpClient;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -54,24 +49,6 @@ public class GitHubConfig {
     public SourceControlEventsReactionPerformer remoteForGitHubEventsWrapper(FeignRemoteForGitHubEvents feignRemoteForGitHubEvents) {
 
         return new RemoteForGitHubEventsWrapper(feignRemoteForGitHubEvents);
-    }
-
-    @Bean
-    Logger.Level feignLoggerLevel() {
-        return Logger.Level.FULL;
-    }
-
-    @Bean
-    RequestInterceptor sourceControlApiAccessKeyInterceptor(@Value("${source-control.apiToken:#{null}}") String apiToken) {
-        return new SourceControlApiAccessKeyInterceptor(apiToken);
-    }
-
-    /**
-     * adding an ApacheHttpClient to enable PATCH requests with Feign
-     */
-    @Bean
-    Client apacheHttpClient() {
-        return new ApacheHttpClient();
     }
 
     @Bean

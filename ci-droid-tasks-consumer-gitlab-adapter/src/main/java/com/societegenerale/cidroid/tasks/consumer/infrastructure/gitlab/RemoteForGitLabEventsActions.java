@@ -39,7 +39,7 @@ public class RemoteForGitLabEventsActions implements SourceControlEventsReaction
   public PullRequest fetchPullRequestDetails(String repoFullName, int prNumber) {
 
     try {
-      return toPullRequest(gitlabClient.getMergeRequestApi().getMergeRequest(repoFullName,prNumber));
+      return toPullRequest(gitlabClient.getMergeRequestApi().getMergeRequest(repoFullName,Long.valueOf(prNumber)));
     } catch (GitLabApiException e) {
       log.error("could not retrieve the details of merge request "+prNumber+" for project "+repoFullName,e);
     }
@@ -49,7 +49,7 @@ public class RemoteForGitLabEventsActions implements SourceControlEventsReaction
 
   private static PullRequest toPullRequest(MergeRequest mr) {
 
-    return new PullRequest(mr.getId(),mr.getSourceBranch());
+    return new PullRequest(mr.getId().intValue(),mr.getSourceBranch());
     //map other fields if required.
   }
 

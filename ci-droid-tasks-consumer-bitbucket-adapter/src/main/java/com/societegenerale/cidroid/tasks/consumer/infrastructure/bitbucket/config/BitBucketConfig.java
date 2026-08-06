@@ -3,10 +3,6 @@ package com.societegenerale.cidroid.tasks.consumer.infrastructure.bitbucket.conf
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.bitbucket.*;
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.bitbucket.rest.BitBucketSourceControlEventController;
 import com.societegenerale.cidroid.tasks.consumer.services.*;
-import feign.Client;
-import feign.Logger;
-import feign.RequestInterceptor;
-import feign.httpclient.ApacheHttpClient;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -36,11 +32,6 @@ public class BitBucketConfig {
     }
 
     @Bean
-    Logger.Level feignLoggerLevel() {
-        return Logger.Level.FULL;
-    }
-
-    @Bean
     public SourceControlBulkActionsPerformer remoteForBitbucketBulkActionsWrapper(
             FeignRemoteForBitbucketBulkActions feignRemoteForBitbucketBulkActions,
             @Value("${source-control.project-key}") String projectKey) {
@@ -52,19 +43,6 @@ public class BitBucketConfig {
     public SourceControlEventsReactionPerformer remoteForBitbucketEventsWrapper(FeignRemoteForBitbucketEvents feignRemoteForBitbucketEvents) {
 
         return new RemoteForBitbucketEventsWrapper(feignRemoteForBitbucketEvents);
-    }
-
-    @Bean
-    RequestInterceptor sourceControlApiAccessKeyInterceptor(@Value("${source-control.apiToken:#{null}}") String apiToken) {
-        return new SourceControlApiAccessKeyInterceptor(apiToken);
-    }
-
-    /**
-     * adding an ApacheHttpClient to enable PATCH requests with Feign
-     */
-    @Bean
-    Client apacheHttpClient() {
-        return new ApacheHttpClient();
     }
 
     @Bean

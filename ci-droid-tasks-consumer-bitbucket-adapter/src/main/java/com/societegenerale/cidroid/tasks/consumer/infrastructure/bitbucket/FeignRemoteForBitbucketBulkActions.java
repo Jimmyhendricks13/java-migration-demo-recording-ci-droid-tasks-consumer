@@ -2,6 +2,7 @@ package com.societegenerale.cidroid.tasks.consumer.infrastructure.bitbucket;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.bitbucket.config.BitBucketConfig;
+import com.societegenerale.cidroid.tasks.consumer.infrastructure.bitbucket.config.BitBucketFeignConfig;
 import com.societegenerale.cidroid.tasks.consumer.infrastructure.bitbucket.model.*;
 import com.societegenerale.cidroid.tasks.consumer.services.exceptions.BranchAlreadyExistsException;
 import com.societegenerale.cidroid.tasks.consumer.services.exceptions.RemoteSourceControlAuthorizationException;
@@ -24,7 +25,7 @@ import java.util.List;
 import java.util.Optional;
 
 @ConditionalOnProperty(prefix = "source-control", name = "type", havingValue = "BITBUCKET")
-@FeignClient(name = "bitbucket-forBulkActions", url = "${source-control.url}", decode404 = true, configuration = BitBucketConfig.class)
+@FeignClient(name = "bitbucket-forBulkActions", url = "${source-control.url}", dismiss404 = true, configuration = BitBucketFeignConfig.class)
 public interface FeignRemoteForBitbucketBulkActions {
 
     @GetMapping(value = "/repos/{repoFullName}/pull-requests",

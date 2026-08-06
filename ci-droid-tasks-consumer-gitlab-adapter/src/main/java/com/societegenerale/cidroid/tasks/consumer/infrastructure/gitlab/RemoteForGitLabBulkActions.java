@@ -21,8 +21,8 @@ import com.societegenerale.cidroid.tasks.consumer.services.model.ResourceContent
 import com.societegenerale.cidroid.tasks.consumer.services.model.UpdatedResource;
 import com.societegenerale.cidroid.tasks.consumer.services.model.User;
 import lombok.extern.slf4j.Slf4j;
-import org.gitlab4j.api.Constants.Encoding;
-import org.gitlab4j.api.Constants.MergeRequestState;
+import org.gitlab4j.models.Constants.Encoding;
+import org.gitlab4j.models.Constants.MergeRequestState;
 import org.gitlab4j.api.GitLabApi;
 import org.gitlab4j.api.GitLabApiException;
 import org.gitlab4j.api.models.CommitAction;
@@ -133,7 +133,7 @@ public class RemoteForGitLabBulkActions implements SourceControlBulkActionsPerfo
                               newPr.getBase(),
                               newPr.getTitle(),"",null);
 
-      var pullRequest=new PullRequest(gitLabMergeRequest.getId());
+      var pullRequest=new PullRequest(gitLabMergeRequest.getId().intValue());
       pullRequest.setHtmlUrl(gitLabMergeRequest.getWebUrl());
 
       return pullRequest;
@@ -202,7 +202,7 @@ public class RemoteForGitLabBulkActions implements SourceControlBulkActionsPerfo
 
     var repository=Repository.builder()
             .fullName(repoFullName)
-            .id(gitLabRepo.getId())
+            .id(gitLabRepo.getId().intValue())
             .defaultBranch(gitLabRepo.getDefaultBranch())
             .build();
 
@@ -247,7 +247,7 @@ public class RemoteForGitLabBulkActions implements SourceControlBulkActionsPerfo
 
   private static PullRequest toPullRequest(MergeRequest mr) {
 
-    return new PullRequest(mr.getId(),mr.getSourceBranch());
+    return new PullRequest(mr.getId().intValue(),mr.getSourceBranch());
     //map other fields if required.
 
   }
